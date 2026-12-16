@@ -227,7 +227,7 @@ POST /v1/client/reading-time/start { bookId } ──► { sessionId, totalQuota,
 - **信任與界線**：[安全](docs/zh/security.md) · [隱私](docs/zh/privacy.md) · [法律](docs/zh/legal.md)
 - **協助與參考**：[疑難排解](docs/zh/troubleshooting.md) · [常見問題](docs/zh/faq.md)
 
-機器可讀素材：[`data/api-endpoints.csv`](data/api-endpoints.csv) · [JSON](data/api-endpoints.json)（98 個方法、67 個唯一 `METHOD + path`）、[`data/source-stats.json`](data/source-stats.json)、[`SHA256SUMS`](SHA256SUMS)。
+機器可讀素材：[`data/api-endpoints.csv`](data/api-endpoints.csv) · [JSON](data/api-endpoints.json)（98 個方法、67 個唯一 `METHOD + path`）、[`data/api-endpoints-by-module.md`](data/api-endpoints-by-module.md)（按模組分類的端點表）、[`data/source-stats.json`](data/source-stats.json)、[`SHA256SUMS`](SHA256SUMS)。
 
 
 ---

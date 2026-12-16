@@ -243,7 +243,7 @@ Every page exists in English and Traditional Chinese with the same structure. Se
 - **Trust and boundaries**: [Security](docs/en/security.md) · [Privacy](docs/en/privacy.md) · [Legal](docs/en/legal.md)
 - **Help and reference**: [Troubleshooting](docs/en/troubleshooting.md) · [FAQ](docs/en/faq.md)
 
-Machine-readable material: [`data/api-endpoints.csv`](data/api-endpoints.csv) · [JSON](data/api-endpoints.json) (98 methods, 67 unique `METHOD + path`), [`data/source-stats.json`](data/source-stats.json), [`SHA256SUMS`](SHA256SUMS).
+Machine-readable material: [`data/api-endpoints.csv`](data/api-endpoints.csv) · [JSON](data/api-endpoints.json) (98 methods, 67 unique `METHOD + path`), [`data/api-endpoints-by-module.md`](data/api-endpoints-by-module.md) (endpoints grouped by module), [`data/source-stats.json`](data/source-stats.json), [`SHA256SUMS`](SHA256SUMS).
 
 
 ---
