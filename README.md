@@ -11,10 +11,8 @@
 
 <br>
 
-![版本](https://img.shields.io/badge/版本-1.0.1-2ea44f?style=flat-square)
+[![最新版本](https://img.shields.io/github/v/release/infycat/SJRC-AutoReader?style=flat-square)](https://github.com/infycat/SJRC-AutoReader/releases)
 ![平台](https://img.shields.io/badge/平台-網頁%20%7C%20Android%20%7C%20Windows-43b7ff?style=flat-square)
-![依賴](https://img.shields.io/badge/網頁啟動器-Python%203-blue?style=flat-square)
-![文件](https://img.shields.io/badge/文件-English%20%2B%20%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87-2ee6a8?style=flat-square)
 ![授權](https://img.shields.io/badge/授權-MIT-black?style=flat-square)
 
 [English](README.en.md) · **繁體中文**
@@ -36,6 +34,14 @@
 > 源碼描述了內容保護層，但不附帶任何金鑰素材。
 
 ---
+
+## 系統需求
+
+| 成品 | 需要 |
+| --- | --- |
+| 網頁套件 | Python 3（本機啟動器）與瀏覽器；頁面須以 HTTP 提供 |
+| Android 套件 | Android 裝置（外殼 minSdk 23）；電郵 + 密碼登入 |
+| Windows 套件 | Windows x64；未簽章，先驗證雜湊 |
 
 ## 📥 下載
 
@@ -206,154 +212,29 @@ POST /v1/client/reading-time/start { bookId } ──► { sessionId, totalQuota,
 
 ## 🗂 儲存庫結構
 
-```text
-SJRC-AutoReader-Repo/
-├── web/
-│   ├── SJRC_AutoReader.html      # 完整單檔網頁應用
-│   └── src/README.md             # 結構導覽
-├── phone/
-│   ├── SJRC_AutoRead.apk         # 已簽章 WebView 外殼（club.sjrc.autoread）
-│   └── src/
-│       ├── AndroidManifest.xml
-│       ├── index.html            # 內嵌頁：電郵密碼 + __appPause
-│       ├── *.smali               # 6 個官方客戶端協議節錄
-│       └── README.md
-├── pc/
-│   ├── SJRC_AutoReader.exe       # 原生 Win32/WinHTTP，靜態連結
-│   └── src/
-│       ├── main.cpp              # 整個 Windows 客戶端
-│       ├── build.bat · app.rc · app.ico
-│       └── README.md
-├── data/                         # 乾淨端點表與源碼統計
-├── examples/                     # .http 請求範例（不含憑證）
-├── docs/
-│   ├── en/ · zh/                 # 17 篇雙語文件
-│   ├── assets/                   # 橫幅、標誌、架構圖
-│   └── screenshots/
-├── scripts/                      # 檢查器、打包器、本機伺服器
-├── .github/                      # CI、發行流程、issue 表單
-├── CODE-OVERVIEW.md              # 單一文件的專案總結
-├── README.md · README.zh.md
-├── CONTRIBUTING.md · SECURITY.md · SUPPORT.md · GOVERNANCE.md
-├── CODE_OF_CONDUCT.md · CHANGELOG.md · ROADMAP.md
-├── AUTHORS.md · NOTICE.md · CITATION.cff
-└── LICENSE                        # MIT，僅涵蓋原創部分
-```
+`web/`（單檔網頁應用）、`phone/`（Android WebView 外殼）、`pc/`（原生 Windows 客戶端）、`data/`（端點表與源碼統計）、`examples/`、`docs/`（17 篇雙語文件）、`scripts/`（檢查器與打包器）。任務導向的「我想改 X」索引見[程式碼地圖](docs/zh/code-map.md)；單一文件敘事總結見 [`CODE-OVERVIEW.md`](CODE-OVERVIEW.md)。
 
-任務導向的「我想改 X」索引在[程式碼地圖](docs/zh/code-map.md)。單一文件的敘事
-總結是 [`CODE-OVERVIEW.md`](CODE-OVERVIEW.md)（繁體中文，附英文摘要）。
 
 ---
 
 ## 📚 文件
 
-每一頁都有英文與繁體中文，結構相同。依你的目標選閱讀路徑。
+每一頁都有英文與繁體中文，結構相同。完整索引與閱讀路徑見[文件索引](docs/README.md)。
 
-### 執行
+- **執行**：[快速開始](docs/zh/getting-started.md) · [安裝](docs/zh/installation.md) · [設定](docs/zh/configuration.md) · [使用](docs/zh/usage.md)
+- **理解**：[架構](docs/zh/architecture.md) · [API 參考](docs/zh/api.md) · [程式碼地圖](docs/zh/code-map.md) · [逆向分析](docs/zh/reverse-engineering.md) · [名詞解釋](docs/zh/glossary.md)
+- **建置、測試、發行**：[建置](docs/zh/building.md) · [測試](docs/zh/testing.md) · [發行流程](docs/zh/release.md)
+- **信任與界線**：[安全](docs/zh/security.md) · [隱私](docs/zh/privacy.md) · [法律](docs/zh/legal.md)
+- **協助與參考**：[疑難排解](docs/zh/troubleshooting.md) · [常見問題](docs/zh/faq.md)
 
-| # | 中文 | English | 回答什麼 |
-|---|---|---|---|
-| 1 | [快速開始](docs/zh/getting-started.md) | [Getting started](docs/en/getting-started.md) | 是否安全？五分鐘首次執行 |
-| 2 | [安裝](docs/zh/installation.md) | [Installation](docs/en/installation.md) | 各平台安裝、校驗碼、卸載 |
-| 3 | [設定](docs/zh/configuration.md) | [Configuration](docs/en/configuration.md) | 每個欄位、預設、範圍、儲存鍵 |
-| 4 | [使用](docs/zh/usage.md) | [Usage](docs/en/usage.md) | 完整執行迴圈、日誌、停止條件、好習慣 |
+機器可讀素材：[`data/api-endpoints.csv`](data/api-endpoints.csv) · [JSON](data/api-endpoints.json)（98 個方法、67 個唯一 `METHOD + path`）、[`data/source-stats.json`](data/source-stats.json)、[`SHA256SUMS`](SHA256SUMS)。
 
-### 理解
-
-| # | 中文 | English | 回答什麼 |
-|---|---|---|---|
-| 5 | [架構](docs/zh/architecture.md) | [Architecture](docs/en/architecture.md) | 元件、狀態機、資料流、設計取捨 |
-| 6 | [API 參考](docs/zh/api.md) | [API reference](docs/en/api.md) | 標頭、端點、DTO、單位、認證、錯誤碼 |
-| 7 | [程式碼地圖](docs/zh/code-map.md) | [Code map](docs/en/code-map.md) | 每個行為在哪裡、逐行索引 |
-| 8 | [逆向分析](docs/zh/reverse-engineering.md) | [Reverse engineering](docs/en/reverse-engineering.md) | 方法、證據、心跳狀態機、限制 |
-| 9 | [名詞解釋](docs/zh/glossary.md) | [Glossary](docs/en/glossary.md) | 心跳、session、ticket、額度、smali、DTO |
-
-### 建置、測試、發行
-
-| # | 中文 | English | 回答什麼 |
-|---|---|---|---|
-| 10 | [建置](docs/zh/building.md) | [Building](docs/en/building.md) | 重建網頁、APK、EXE |
-| 11 | [測試](docs/zh/testing.md) | [Testing](docs/en/testing.md) | 靜態檢查、模擬測試、手動矩陣 |
-| 12 | [發行流程](docs/zh/release.md) | [Release process](docs/en/release.md) | 版本、打包、校驗碼、標籤 |
-
-### 信任與界線
-
-| # | 中文 | English | 回答什麼 |
-|---|---|---|---|
-| 13 | [安全](docs/zh/security.md) | [Security](docs/en/security.md) | 威脅模型、token 儲存、範圍 |
-| 14 | [隱私](docs/zh/privacy.md) | [Privacy](docs/en/privacy.md) | 什麼離開裝置、什麼被保存 |
-| 15 | [法律](docs/zh/legal.md) | [Legal](docs/en/legal.md) | 授權範圍、免責、可接受使用 |
-
-### 協助與參考
-
-| # | 中文 | English | 回答什麼 |
-|---|---|---|---|
-| 16 | [疑難排解](docs/zh/troubleshooting.md) | [Troubleshooting](docs/en/troubleshooting.md) | 症狀 → 原因 → 修法，含確切代碼 |
-| 17 | [常見問題](docs/zh/faq.md) | [FAQ](docs/en/faq.md) | 最常被問的問題 |
-| — | [文件索引](docs/README.md) | [Documentation index](docs/README.md) | 所有頁面、閱讀路徑、慣例 |
-
-其他機器可讀素材：
-
-- [`data/api-endpoints.csv`](data/api-endpoints.csv) · [JSON](data/api-endpoints.json) —— 98 個方法、67 個唯一 `METHOD + path`
-- [`data/api-endpoints-by-module.md`](data/api-endpoints-by-module.md) —— 依類別分組
-- [`data/source-stats.json`](data/source-stats.json) —— SDK 等級、類別數、成品雜湊
-- [`SHA256SUMS`](SHA256SUMS) —— 下載完整性
 
 ---
 
 ## 🧱 從源碼建置
 
-出貨二進位就是成品。重建是選項，各平台做法見[建置](docs/zh/building.md)。
-
-### 網頁
-
-沒有建置步驟。HTML **就是**源碼。用 Node 18+ 檢查行內 script：
-
-```bash
-python3 - <<'PY'
-import re, pathlib
-html = pathlib.Path('web/SJRC_AutoReader.html').read_text()
-pathlib.Path('.web-check.js').write_text(re.findall(r'<script>(.*?)</script>', html, re.S)[-1])
-PY
-node --check .web-check.js && rm .web-check.js
-```
-
-### Android 外殼
-
-簽入的 APK 已簽章。要修補內嵌頁面：
-
-```bash
-apktool d phone/SJRC_AutoRead.apk -o build/phone
-# 編輯 build/phone/assets/index.html
-apktool b build/phone -o build/SJRC-AutoRead-unsigned.apk
-apksigner sign --ks my-release.jks --out build/SJRC-AutoRead.apk \
-  build/SJRC-AutoRead-unsigned.apk
-```
-
-最小 Gradle 流程與無 SDK 的 smali 流程見
-[建置](docs/zh/building.md#android-外殼)。activity 必須用完整類名，且要保留
-file URL 的 WebView 旗標，否則外殼只會顯示空白。
-
-### Windows
-
-```bat
-cd pc\src
-build.bat
-```
-
-等價於：
-
-```bat
-windres app.rc -O coff -o app.res.o
-g++ -O2 -std=c++17 -municode main.cpp app.res.o ^
-    -o SJRC_AutoReader.exe ^
-    -static -static-libgcc -static-libstdc++ ^
-    -lwinhttp -lcomctl32 -lws2_32 -lole32 -luser32 -lgdi32 -lshell32
-```
-
-`-static` 很重要：沒有它，執行檔會需要 MinGW runtime DLL。
-
-### 儲存庫檢查
+出貨二進位就是成品；重建是選項。各平台完整步驟（網頁檢查、Android 外殼修補與簽章、Windows 靜態連結）見[建置](docs/zh/building.md)。
 
 ```bash
 make check        # 連結、文件對齊、JSON/CSV、雜湊、SVG/XML、秘密外洩
@@ -361,8 +242,8 @@ make serve        # 在 http://localhost:8080 提供網頁版
 make package      # 可重現的 SJRC-AutoReader-Repo.zip + SHA256
 ```
 
-檢查器離線執行，不連 SJRC API。CI 在每個 push 與 pull request 跑同一組檢查；
-見 [`.github/workflows/ci.yml`](.github/workflows/ci.yml)。
+檢查器離線執行，不連 SJRC API。CI 在每個 push 與 pull request 跑同一組檢查；見 [`.github/workflows/ci.yml`](.github/workflows/ci.yml)。
+
 
 ---
 

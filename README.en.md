@@ -13,10 +13,8 @@ reference; the full decompiled source tree is not redistributed here.
 
 <br>
 
-![Version](https://img.shields.io/badge/version-1.0.1-2ea44f?style=flat-square)
+[![Latest release](https://img.shields.io/github/v/release/infycat/SJRC-AutoReader?style=flat-square)](https://github.com/infycat/SJRC-AutoReader/releases)
 ![Platforms](https://img.shields.io/badge/platforms-web%20%7C%20android%20%7C%20windows-43b7ff?style=flat-square)
-![Web launcher](https://img.shields.io/badge/web%20launcher-Python%203-blue?style=flat-square)
-![Docs](https://img.shields.io/badge/docs-English%20%2B%20%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87-2ee6a8?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-black?style=flat-square)
 
 **English** · [繁體中文](README.zh.md)
@@ -42,6 +40,14 @@ reference; the full decompiled source tree is not redistributed here.
 > shipping any key material.
 
 ---
+
+## Requirements
+
+| Package | Needs |
+| --- | --- |
+| Web | Python 3 (local launcher) and a browser; the page must be served over HTTP |
+| Android | Android device (wrapper minSdk 23); email + password sign-in |
+| Windows | Windows x64; unsigned, verify the hash first |
 
 ## 📥 Download
 
@@ -222,168 +228,38 @@ HTTP 200.
 
 ## 🗂 Repository layout
 
-```text
-SJRC-AutoReader-Repo/
-├── web/
-│   ├── SJRC_AutoReader.html      # complete single-file web app
-│   └── src/README.md             # structure walkthrough
-├── phone/
-│   ├── SJRC_AutoRead.apk         # signed WebView wrapper (club.sjrc.autoread)
-│   └── src/
-│       ├── AndroidManifest.xml
-│       ├── index.html            # embedded page: email/password + __appPause
-│       ├── *.smali               # 6 official-client protocol excerpts
-│       └── README.md
-├── pc/
-│   ├── SJRC_AutoReader.exe       # native Win32/WinHTTP, statically linked
-│   └── src/
-│       ├── main.cpp              # entire Windows client
-│       ├── build.bat · app.rc · app.ico
-│       └── README.md
-├── data/                         # clean endpoint tables + source statistics
-├── examples/                     # .http request recipes (no credentials)
-├── docs/
-│   ├── en/ · zh/                 # 17 bilingual pages
-│   ├── assets/                   # banner, logo, architecture diagrams
-│   └── screenshots/
-├── scripts/                      # checker, packager, local server
-├── .github/                      # CI, release workflow, issue forms
-├── CODE-OVERVIEW.md              # the whole project in one narrative document
-├── README.md · README.zh.md
-├── CONTRIBUTING.md · SECURITY.md · SUPPORT.md · GOVERNANCE.md
-├── CODE_OF_CONDUCT.md · CHANGELOG.md · ROADMAP.md
-├── AUTHORS.md · NOTICE.md · CITATION.cff
-└── LICENSE                        # MIT, original work only
-```
+`web/` (single-file web app), `phone/` (Android WebView wrapper), `pc/` (native Windows client), `data/` (endpoint tables and source stats), `examples/`, `docs/` (17 bilingual pages), `scripts/` (checkers and packager). For a task-oriented "I want to change X" index see the [code map](docs/en/code-map.md); for a single-document narrative see [`CODE-OVERVIEW.md`](CODE-OVERVIEW.md).
 
-A task-oriented “I want to change X” index is in
-[Code map](docs/en/code-map.md). The single-file narrative summary is
-[`CODE-OVERVIEW.md`](CODE-OVERVIEW.md) (Traditional Chinese, with an English
-abstract).
 
 ---
 
 ## 📚 Documentation
 
-Every page exists in English and Traditional Chinese with the same structure.
-Start with the path that matches your goal.
+Every page exists in English and Traditional Chinese with the same structure. See the [documentation index](docs/README.md) for reading paths.
 
-### Run it
+- **Run it**: [Getting started](docs/en/getting-started.md) · [Installation](docs/en/installation.md) · [Configuration](docs/en/configuration.md) · [Usage](docs/en/usage.md)
+- **Understand it**: [Architecture](docs/en/architecture.md) · [API reference](docs/en/api.md) · [Code map](docs/en/code-map.md) · [Reverse engineering](docs/en/reverse-engineering.md) · [Glossary](docs/en/glossary.md)
+- **Build, test, ship**: [Building](docs/en/building.md) · [Testing](docs/en/testing.md) · [Release process](docs/en/release.md)
+- **Trust and boundaries**: [Security](docs/en/security.md) · [Privacy](docs/en/privacy.md) · [Legal](docs/en/legal.md)
+- **Help and reference**: [Troubleshooting](docs/en/troubleshooting.md) · [FAQ](docs/en/faq.md)
 
-| Page | English | 中文 | What it answers |
-|---|---|---|---|
-| 1 | [Getting started](docs/en/getting-started.md) | [快速開始](docs/zh/getting-started.md) | Is it safe? First run in five minutes |
-| 2 | [Installation](docs/en/installation.md) | [安裝](docs/zh/installation.md) | Per-platform install, checksums, uninstall |
-| 3 | [Configuration](docs/en/configuration.md) | [設定](docs/zh/configuration.md) | Every field, default, range, storage key |
-| 4 | [Usage](docs/en/usage.md) | [使用](docs/zh/usage.md) | Full run loop, logs, stop conditions, good habits |
+Machine-readable material: [`data/api-endpoints.csv`](data/api-endpoints.csv) · [JSON](data/api-endpoints.json) (98 methods, 67 unique `METHOD + path`), [`data/source-stats.json`](data/source-stats.json), [`SHA256SUMS`](SHA256SUMS).
 
-### Understand it
-
-| Page | English | 中文 | What it answers |
-|---|---|---|---|
-| 5 | [Architecture](docs/en/architecture.md) | [架構](docs/zh/architecture.md) | Components, state machine, data flow, design choices |
-| 6 | [API reference](docs/en/api.md) | [API 參考](docs/zh/api.md) | Headers, endpoints, DTOs, units, auth, error codes |
-| 7 | [Code map](docs/en/code-map.md) | [程式碼地圖](docs/zh/code-map.md) | Where each behaviour lives, line by line |
-| 8 | [Reverse engineering](docs/en/reverse-engineering.md) | [逆向分析](docs/zh/reverse-engineering.md) | Method, evidence, heartbeat machine, limits |
-| 9 | [Glossary](docs/en/glossary.md) | [名詞解釋](docs/zh/glossary.md) | Heartbeat, session, ticket, quota, smali, DTO |
-
-### Build, test, ship
-
-| Page | English | 中文 | What it answers |
-|---|---|---|---|
-| 10 | [Building](docs/en/building.md) | [建置](docs/zh/building.md) | Rebuild web, APK, and EXE |
-| 11 | [Testing](docs/en/testing.md) | [測試](docs/zh/testing.md) | Static checks, mock tests, manual matrix |
-| 12 | [Release process](docs/en/release.md) | [發行流程](docs/zh/release.md) | Versioning, packaging, checksums, tags |
-
-### Trust and boundaries
-
-| Page | English | 中文 | What it answers |
-|---|---|---|---|
-| 13 | [Security](docs/en/security.md) | [安全](docs/zh/security.md) | Threat model, token storage, scope |
-| 14 | [Privacy](docs/en/privacy.md) | [隱私](docs/zh/privacy.md) | What leaves the device, what is stored |
-| 15 | [Legal](docs/en/legal.md) | [法律](docs/zh/legal.md) | Licence scope, disclaimers, acceptable use |
-
-### Help and reference
-
-| Page | English | 中文 | What it answers |
-|---|---|---|---|
-| 16 | [Troubleshooting](docs/en/troubleshooting.md) | [疑難排解](docs/zh/troubleshooting.md) | Symptom → cause → fix, with exact codes |
-| 17 | [FAQ](docs/en/faq.md) | [常見問題](docs/zh/faq.md) | The questions we see most |
-| — | [Documentation index](docs/README.md) | [文件索引](docs/README.md) | All pages, reading paths, conventions |
-
-Additional machine-readable material:
-
-- [`data/api-endpoints.csv`](data/api-endpoints.csv) · [JSON](data/api-endpoints.json) — 98 methods, 67 unique `METHOD + path`
-- [`data/api-endpoints-by-module.md`](data/api-endpoints-by-module.md) — grouped by class
-- [`data/source-stats.json`](data/source-stats.json) — SDK levels, class count, artifact hashes
-- [`SHA256SUMS`](SHA256SUMS) — download integrity
 
 ---
 
 ## 🧱 Build from source
 
-The shipped binaries are the product. Rebuilding is optional and documented per
-platform in [Building](docs/en/building.md).
-
-### Web
-
-There is no build step. The HTML **is** the source. Syntax-check the inline
-script with Node 18+:
+The shipped binaries are the product; rebuilding is optional. Full per-platform steps (web check, Android wrapper patching and signing, Windows static linking) are in [Building](docs/en/building.md).
 
 ```bash
-python3 - <<'PY'
-import re, pathlib
-html = pathlib.Path('web/SJRC_AutoReader.html').read_text()
-pathlib.Path('.web-check.js').write_text(re.findall(r'<script>(.*?)</script>', html, re.S)[-1])
-PY
-node --check .web-check.js && rm .web-check.js
+make check        # links, doc alignment, JSON/CSV, hashes, SVG/XML, secret leaks
+make serve        # serve the web version at http://localhost:8080
+make package      # reproducible SJRC-AutoReader-Repo.zip + SHA256
 ```
 
-### Android wrapper
+The checkers run offline and never contact the SJRC API. CI runs the same checks on every push and pull request; see [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
-The checked-in APK is already signed. To patch the embedded page:
-
-```bash
-apktool d phone/SJRC_AutoRead.apk -o build/phone
-# edit build/phone/assets/index.html
-apktool b build/phone -o build/SJRC-AutoRead-unsigned.apk
-apksigner sign --ks my-release.jks --out build/SJRC-AutoRead.apk \
-  build/SJRC-AutoRead-unsigned.apk
-```
-
-A minimal Gradle route and a no-SDK smali route are described in
-[Building](docs/en/building.md#android-wrapper). Keep the fully qualified
-activity name and the file-URL WebView flags, or the shell will show a blank page.
-
-### Windows
-
-```bat
-cd pc\src
-build.bat
-```
-
-Equivalent to:
-
-```bat
-windres app.rc -O coff -o app.res.o
-g++ -O2 -std=c++17 -municode main.cpp app.res.o ^
-    -o SJRC_AutoReader.exe ^
-    -static -static-libgcc -static-libstdc++ ^
-    -lwinhttp -lcomctl32 -lws2_32 -lole32 -luser32 -lgdi32 -lshell32
-```
-
-`-static` matters: without it the executable needs MinGW runtime DLLs.
-
-### Repository checks
-
-```bash
-make check        # links, docs parity, JSON/CSV, hashes, SVG/XML, secrets
-make serve        # serve the web build at http://localhost:8080
-make package      # deterministic SJRC-AutoReader-Repo.zip + SHA256
-```
-
-The checker is offline and does not contact the SJRC API. CI runs the same checks
-on every push and pull request; see [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
 ---
 
