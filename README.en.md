@@ -2,7 +2,7 @@
 
 <img src="docs/assets/banner.svg" alt="SJRC AutoReader — web, Android and Windows clients" width="100%">
 
-# SJRC AutoReader
+<h1><img src="docs/assets/banner.svg" width="72" height="72" align="absmiddle" alt=""> SJRC AutoReader</h1>
 
 **A protocol-faithful reading-time client for 金閱閣校園版 (SJRC 2.9.0)**
 
