@@ -2,7 +2,7 @@
 
 <img src="docs/assets/banner.zh.svg" alt="SJRC AutoReader —— 網頁、Android 與 Windows 客戶端" width="100%">
 
-# SJRC AutoReader
+# <img src="docs/assets/banner.zh.svg" width="72" height="72" alt=""> SJRC AutoReader
 
 **金閱閣校園版（SJRC 2.9.0）的協議忠實閱讀時數客戶端**
 
